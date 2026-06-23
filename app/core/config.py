@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from pydantic import PostgresDsn, computed_field
+from pydantic import computed_field
 from pydantic_core import MultiHostUrl
 
 class Settings(BaseSettings):
@@ -23,6 +23,7 @@ class Settings(BaseSettings):
         if not all([self.POSTGRES_SERVER, self.POSTGRES_USER, self.POSTGRES_PASSWORD, self.POSTGRES_DB]):
             raise ValueError("PostgreSQL environment variables are missing (POSTGRES_SERVER, POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB)")
         
+        # ssl=require is needed for Neon (and most cloud PostgreSQL providers)
         return str(
             MultiHostUrl.build(
                 scheme="postgresql+asyncpg",
@@ -30,6 +31,7 @@ class Settings(BaseSettings):
                 password=self.POSTGRES_PASSWORD,
                 host=self.POSTGRES_SERVER,
                 path=self.POSTGRES_DB,
+                query="ssl=require",
             )
         )
 
