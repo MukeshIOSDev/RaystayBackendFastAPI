@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: RaystayBackendFastAPI
+    name: raystay
     env: python
     plan: free
     buildCommand: "pip install --upgrade pip && pip install -r requirements.txt && alembic upgrade head"
